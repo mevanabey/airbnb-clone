@@ -21,7 +21,7 @@ const MenuContext = createContext({
 });
 
 interface ToggleProps {
-  children: ReactElement;
+  children: ReactElement<any>;
   id: string;
   className?: string;
 }
@@ -36,7 +36,7 @@ const Toggle: FC<ToggleProps> = ({ children, id, className }) => {
     (openId === "" || openId !== id) ? setOpenId(id) : close();
   };
 
-  return <>{cloneElement(children, { onClick: handleClick })}</>;
+  return <>{cloneElement(children as ReactElement<any>, { onClick: handleClick })}</>;
 };
 
 interface ListProps {

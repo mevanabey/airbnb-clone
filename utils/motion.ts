@@ -1,10 +1,12 @@
-export const zoomIn = (scale: number, duration: number) => ({
+import type { Variants } from "framer-motion";
+
+export const zoomIn = (scale: number, duration: number): Variants => ({
   hidden: {
     opacity: 0,
     scale,
     transition: {
       duration,
-      ease: "easeOut",
+      ease: "easeOut" as const,
     },
   },
   show: {
@@ -12,26 +14,26 @@ export const zoomIn = (scale: number, duration: number) => ({
     scale: 1,
     transition: {
       duration,
-      ease: "easeOut",
+      ease: "easeOut" as const,
     },
   },
 });
 
-export const fadeIn = {
+export const fadeIn: Variants = {
   hidden: {
     opacity: 0,
     transition: {
       duration: 0.15,
-      type: "tween",
-      ease: "easeIn",
+      type: "tween" as const,
+      ease: "easeIn" as const,
     },
   },
   show: {
     opacity: 1,
     transition: {
       duration: 0.15,
-      type: "tween",
-      ease: "easeIn"
+      type: "tween" as const,
+      ease: "easeIn" as const,
     },
   },
 };
@@ -40,7 +42,7 @@ export const slideIn = (
   direction: "up" | "down" | "left" | "right",
   type: "tween" | "spring",
   duration: number
-) => ({
+): Variants => ({
   hidden: {
     x: direction === "left" ? "-100%" : direction === "right" ? "100%" : 0,
     y: direction === "up" ? "100%" : direction === "down" ? "-100%" : 0,
@@ -48,7 +50,7 @@ export const slideIn = (
     transition: {
       duration,
       type,
-      ease: "easeOut"
+      ease: "easeOut" as const,
     },
   },
   show: {
@@ -58,7 +60,7 @@ export const slideIn = (
     transition: {
       type,
       duration,
-      ease: "easeInOut"
+      ease: "easeInOut" as const,
     },
   },
 });

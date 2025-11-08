@@ -26,16 +26,17 @@ const LoadMore: FC<LoadMoreProps> = ({
 }) => {
   const { data, isFetchingNextPage, hasNextPage, status, fetchNextPage } =
     useInfiniteQuery({
-      queryFn: ({ pageParam = nextCursor }) =>
+      queryFn: ({ pageParam }) =>
         queryFn({ ...fnArgs, cursor: pageParam }),
       queryKey,
+      initialPageParam: nextCursor,
       getNextPageParam: (lastPage) => lastPage?.nextCursor,
     });
 
   const { ref } = useLoadMore(
     fetchNextPage,
     hasNextPage,
-    status === "loading" || isFetchingNextPage,
+    status === "pending" || isFetchingNextPage,
     status === "error"
   );
 
@@ -67,7 +68,7 @@ const LoadMore: FC<LoadMoreProps> = ({
           )}
         </React.Fragment>
       ))}
-      {(status === "loading" || isFetchingNextPage) && (
+      {(status === "pending" || isFetchingNextPage) && (
         <>
           {Array.from({ length: 4 }).map(
             (_item: any, i: number) => (

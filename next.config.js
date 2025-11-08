@@ -28,6 +28,13 @@ const nextConfig = {
       }
     ],
   },
+  // Production optimizations
+  reactStrictMode: true,
+  poweredByHeader: false,
+  compress: true,
+  experimental: {
+    turbopackUseSystemTlsCerts: true,
+  },
 };
 
 module.exports = nextConfig;
