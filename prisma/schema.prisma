@@ -16,12 +16,16 @@ model User {
   password      String?
   favoriteIds   String[]  @db.ObjectId
 
+  // User type for Otto Properties
+  userType      String?   @default("buyer") // buyer, seller, agent, investor
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   accounts     Account[]
   listings     Listing[]
   reservations Reservation[]
+  investments  Investment[]
 }
 
 model Account {
@@ -49,19 +53,51 @@ model Listing {
   description   String
   imageSrc      String
   createdAt     DateTime @default(now())
-  category      String
-  roomCount     Int
-  bathroomCount Int
-  guestCount    Int
-  userId        String   @db.ObjectId
-  price         Int
-  country       String?
-  latlng        Int[]
-  region        String?
+  updatedAt     DateTime @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Property Type & Transaction
+  category      String   // Property category (Single Family, Condo, etc.)
+  transactionType String @default("buy") // buy, sell, rent, invest
+  status        String   @default("active") // active, pending, sold, rented
+
+  // Basic Info (kept for compatibility)
+  roomCount     Int      // Bedrooms
+  bathroomCount Int
+  guestCount    Int      // Max occupancy (for rentals)
+  price         Int      // Price or monthly rent
+
+  // Real Estate Specific Fields
+  squareFeet    Int?     // Interior square footage
+  lotSize       Float?   // Lot size in acres
+  yearBuilt     Int?     // Year property was built
+  parkingSpaces Int?     // Number of parking spaces
+  hoaFees       Int?     // Monthly HOA fees (if applicable)
+  propertyTax   Int?     // Annual property tax
+
+  // Location
+  country       String?
+  region        String?  // State/Province
+  city          String?
+  address       String?  // Street address
+  zipCode       String?
+  latlng        Int[]    // [latitude, longitude]
+
+  // Investment (Fractional Ownership)
+  isFractional  Boolean  @default(false)
+  totalShares   Int?     // Total shares available
+  pricePerShare Int?     // Price per fractional share
+  minInvestment Int?     // Minimum investment amount
+  expectedReturn Float?  // Expected annual return %
+
+  // Additional Features
+  features      String[] // Array of features/amenities
+
+  // Owner
+  userId        String   @db.ObjectId
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   reservations Reservation[]
+  investments  Investment[]
 }
 
 model Reservation {
@@ -72,6 +108,21 @@ model Reservation {
   endDate    DateTime
   totalPrice Int
   createdAt  DateTime @default(now())
+  status     String   @default("pending") // pending, confirmed, cancelled, completed
+  type       String   @default("inquiry") // inquiry, viewing, offer
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+}
+
+model Investment {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String   @db.ObjectId
+  listingId     String   @db.ObjectId
+  shares        Int      // Number of shares purchased
+  totalInvested Int      // Total amount invested
+  purchaseDate  DateTime @default(now())
+  status        String   @default("active") // active, sold
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)

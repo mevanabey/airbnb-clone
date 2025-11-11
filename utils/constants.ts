@@ -1,114 +1,135 @@
-import { TbBeach, TbMountain, TbPool } from "react-icons/tb";
-import {
-  GiBarn,
-  GiBoatFishing,
-  GiCactus,
-  GiCastle,
-  GiCaveEntrance,
-  GiForestCamp,
-  GiIsland,
-  GiWindmill,
-} from "react-icons/gi";
-import { FaSkiing } from "react-icons/fa";
-import { BsSnow } from "react-icons/bs";
+import { MdOutlineVilla, MdApartment, MdHouse, MdHomeWork } from "react-icons/md";
+import { BsBuilding, BsHouseDoor } from "react-icons/bs";
+import { HiOutlineOfficeBuilding } from "react-icons/hi";
 import { IoDiamond } from "react-icons/io5";
-import { MdOutlineVilla } from "react-icons/md";
+import { GiModernCity, GiHouseKeys } from "react-icons/gi";
+import { FaWarehouse, FaCity, FaStore } from "react-icons/fa";
+import { RiCommunityLine } from "react-icons/ri";
+import { TbBuildingEstate } from "react-icons/tb";
 
 export const categories = [
   {
-    label: "Beach",
-    icon: TbBeach,
-    description: "This property is close to the beach!",
+    label: "Single Family",
+    icon: BsHouseDoor,
+    description: "Detached single-family homes perfect for families",
   },
   {
-    label: "Windmills",
-    icon: GiWindmill,
-    description: "This property has a windmills!",
+    label: "Condo",
+    icon: MdApartment,
+    description: "Modern condominiums with amenities",
   },
   {
-    label: "Modern",
-    icon: MdOutlineVilla,
-    description: "This property is modern!",
+    label: "Townhouse",
+    icon: MdHouse,
+    description: "Multi-story townhouses with shared walls",
   },
   {
-    label: "Countryside",
-    icon: TbMountain,
-    description: "This property is in the countryside!",
+    label: "Multi-Family",
+    icon: BsBuilding,
+    description: "Investment properties with multiple units",
   },
   {
-    label: "Pools",
-    icon: TbPool,
-    description: "This is property has a beautiful pool!",
-  },
-  {
-    label: "Islands",
-    icon: GiIsland,
-    description: "This property is on an island!",
-  },
-  {
-    label: "Lake",
-    icon: GiBoatFishing,
-    description: "This property is near a lake!",
-  },
-  {
-    label: "Skiing",
-    icon: FaSkiing,
-    description: "This property has skiing activies!",
-  },
-  {
-    label: "Castles",
-    icon: GiCastle,
-    description: "This property is an ancient castle!",
-  },
-  {
-    label: "Caves",
-    icon: GiCaveEntrance,
-    description: "This property is in a spooky cave!",
-  },
-  {
-    label: "Camping",
-    icon: GiForestCamp,
-    description: "This property offers camping activities!",
-  },
-  {
-    label: "Arctic",
-    icon: BsSnow,
-    description: "This property is in arctic environment!",
-  },
-  {
-    label: "Desert",
-    icon: GiCactus,
-    description: "This property is in the desert!",
-  },
-  {
-    label: "Barns",
-    icon: GiBarn,
-    description: "This property is in a barn!",
-  },
-  {
-    label: "Lux",
+    label: "Luxury",
     icon: IoDiamond,
-    description: "This property is brand new and luxurious!",
+    description: "Premium luxury properties with high-end finishes",
+  },
+  {
+    label: "New Construction",
+    icon: GiModernCity,
+    description: "Brand new construction homes and buildings",
+  },
+  {
+    label: "Commercial",
+    icon: HiOutlineOfficeBuilding,
+    description: "Office spaces and commercial buildings",
+  },
+  {
+    label: "Retail",
+    icon: FaStore,
+    description: "Retail spaces and storefronts",
+  },
+  {
+    label: "Industrial",
+    icon: FaWarehouse,
+    description: "Warehouses and industrial properties",
+  },
+  {
+    label: "Land",
+    icon: TbBuildingEstate,
+    description: "Vacant land and lots for development",
+  },
+  {
+    label: "Mixed-Use",
+    icon: MdHomeWork,
+    description: "Properties combining residential and commercial",
+  },
+  {
+    label: "Vacation Home",
+    icon: GiHouseKeys,
+    description: "Second homes and vacation properties",
+  },
+  {
+    label: "Senior Living",
+    icon: RiCommunityLine,
+    description: "Properties in senior living communities",
+  },
+  {
+    label: "Investment",
+    icon: FaCity,
+    description: "Fractional ownership investment opportunities",
+  },
+  {
+    label: "Modern Villa",
+    icon: MdOutlineVilla,
+    description: "Contemporary luxury villas and estates",
   },
 ];
 
 export const LISTINGS_BATCH = 16;
 
+// Transaction types for Otto Properties
+export const transactionTypes = [
+  {
+    label: "Buy",
+    value: "buy",
+    description: "Purchase your dream property",
+  },
+  {
+    label: "Sell",
+    value: "sell",
+    description: "List your property for sale",
+  },
+  {
+    label: "Rent",
+    value: "rent",
+    description: "Find rental properties or list yours",
+  },
+  {
+    label: "Invest",
+    value: "invest",
+    description: "Fractional ownership opportunities",
+  },
+];
+
 export const menuItems = [
   {
-    label: "My trips",
+    label: "My Inquiries",
     path: "/trips",
   },
   {
-    label: "My favorites",
+    label: "My Favorites",
     path: "/favorites",
   },
   {
-    label: "My reservations",
+    label: "My Messages",
     path: "/reservations",
   },
   {
-    label: "My properties",
+    label: "My Properties",
     path: "/properties",
+  },
+  {
+    label: "My Investments",
+    path: "/investments",
   },
 ];
