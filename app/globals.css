@@ -7,16 +7,23 @@
 }
 
 :root {
+  /* Otto Properties Brand Colors */
+  --otto-primary: 14, 165, 233; /* Sky blue - trust, innovation */
+  --otto-secondary: 139, 92, 246; /* Purple - premium, AI-powered */
+  --otto-accent: 16, 185, 129; /* Green - investment, growth */
+  --otto-dark: 15, 23, 42; /* Slate dark */
+  --otto-light: 248, 250, 252; /* Slate light */
+
   --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
+  --background-start-rgb: 248, 250, 252;
   --background-end-rgb: 255, 255, 255;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --background-start-rgb: 15, 23, 42;
+    --background-end-rgb: 15, 23, 42;
   }
 }
 
@@ -64,15 +71,15 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-rose-400 transition-all duration-300 rounded-[25px];
+  @apply bg-sky-500 transition-all duration-300 rounded-[25px];
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-rose-500;
+  @apply bg-sky-600;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-rose-100 rounded-[25px];
+  @apply bg-slate-200 rounded-[25px];
 }
 
 ::-webkit-scrollbar-corner {
