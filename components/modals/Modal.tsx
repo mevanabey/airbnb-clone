@@ -25,7 +25,7 @@ interface ModalProps {
 
 interface TriggerProps {
   name: string;
-  children: ReactElement;
+  children: ReactElement<any>;
 }
 
 interface WindowProps extends TriggerProps { }
@@ -70,7 +70,7 @@ const Trigger: FC<TriggerProps> = ({ children, name }) => {
   const onClick = (e: MouseEvent | TouchEvent) => {
     open(name);
   };
-  return cloneElement(children, { onClick });
+  return cloneElement(children as ReactElement<any>, { onClick });
 };
 
 const Window: FC<WindowProps> = ({ children, name }) => {

@@ -1,8 +1,8 @@
 import React from "react";
-import dynamic from "next/dynamic";
 
 import Avatar from "@/components/Avatar";
 import ListingCategory from "./ListingCategory";
+import MapWrapper from "@/components/MapWrapper";
 import { Category } from "@/types";
 
 interface ListingInfoProps {
@@ -17,10 +17,6 @@ interface ListingInfoProps {
   category: Category | undefined;
   latlng: number[];
 }
-
-const Map = dynamic(() => import("@/components/Map"), {
-  ssr: false,
-});
 
 const ListingInfo: React.FC<ListingInfoProps> = ({
   user,
@@ -59,7 +55,7 @@ const ListingInfo: React.FC<ListingInfoProps> = ({
       <p className=" font-light text-neutral-500 text-[16px] ">{description}</p>
       <hr />
       <div className="h-[210px]">
-        <Map center={latlng} />
+        <MapWrapper center={latlng} />
       </div>
     </div>
   );
